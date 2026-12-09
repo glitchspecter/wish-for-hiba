@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Hiba | GlitchSpecter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #050509;
+      --surface: rgba(13, 12, 22, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --cyber-cyan: #00f0ff;
+      --cyber-green: #10b981;
+      --rose: #ff75b5;
+      --violet: #b983ff;
+      --gold: #ffd166;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to bottom, rgba(5, 5, 9, 0.86), rgba(5, 5, 9, 0.94)),
+        url('https://images.unsplash.com/photo-1529778873920-4da4926a72c2?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      transition: background-image 0.8s ease;
+    }
+
+    body.celebration-mode {
+      background-image:
+        linear-gradient(to bottom, rgba(12, 10, 24, 0.76), rgba(10, 8, 20, 0.92)),
+        url('https://images.unsplash.com/photo-1529778873920-4da4926a72c2?auto=format&fit=crop&w=1600&q=80');
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .top-hud {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+      background: rgba(10, 10, 18, 0.9);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 9px 16px;
+      border-radius: 999px;
+    }
+
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cyber-cyan);
+      letter-spacing: 1.2px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, var(--cyber-cyan), var(--rose), var(--gold));
+      transition: width 0.45s ease;
+    }
+
+    .audio-btn {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyber-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .stage-shell {
+      width: 100%;
+      max-width: 700px;
+      margin-top: 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px 26px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+      text-align: center;
+      animation: pageSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page.cyber-card {
+      background: rgba(7, 8, 14, 0.94);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.12), 0 25px 65px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes pageSlide {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .cyber-status {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyber-green);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .glitch-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.7rem, 5.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 2px 0 var(--cyber-cyan), -2px 0 #ff0055;
+      margin-bottom: 14px;
+      animation: glitchShift 2.8s infinite alternate;
+    }
+
+    @keyframes glitchShift {
+      0%, 92%, 100% { text-shadow: 2px 0 var(--cyber-cyan), -2px 0 #ff0055; }
+      94% { text-shadow: -3px 1px var(--cyber-cyan), 3px -1px #ff0055; }
+      96% { text-shadow: 3px -1px var(--cyber-cyan), -3px 1px #ff0055; }
+    }
+
+    .terminal-box {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: #94a3b8;
+      text-align: left;
+      max-width: 480px;
+      margin: 0 auto 26px;
+      line-height: 1.7;
+    }
+
+    .terminal-box span {
+      color: var(--cyber-cyan);
+    }
+
+    .btn-cyber {
+      background: transparent;
+      color: var(--cyber-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 14px 32px;
+      border: 2px solid var(--cyber-cyan);
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-cyber:hover {
+      background: var(--cyber-cyan);
+      color: #050509;
+      box-shadow: 0 0 36px rgba(0, 240, 255, 0.65);
+    }
+
+    .count-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(5.2rem, 18vw, 9rem);
+      font-weight: 800;
+      color: var(--cyber-cyan);
+      text-shadow: 0 0 35px rgba(0, 240, 255, 0.7), 2px 0 #ff0055;
+      margin: 12px 0;
+      animation: pulseNum 0.85s ease infinite;
+    }
+
+    @keyframes pulseNum {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: rgba(255, 117, 181, 0.12);
+      border: 1px solid rgba(255, 117, 181, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.4rem, 7.2vw, 3.8rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--cyber-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .lead-text {
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.7;
+      max-width: 550px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      color: #06050c;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      letter-spacing: 0.8px;
+      box-shadow: 0 10px 28px rgba(255, 117, 181, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(255, 117, 181, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .page-indicator {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .cat-frame {
+      width: 175px;
+      height: 175px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--rose), var(--cyber-cyan));
+      box-shadow: 0 0 32px rgba(255, 117, 181, 0.4);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .cat-frame:hover {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .cat-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .meow-pill {
+      display: inline-block;
+      background: rgba(255, 117, 181, 0.14);
+      border: 1px solid rgba(255, 117, 181, 0.42);
+      color: #fbcfe8;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .lyric-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .syllable-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      transition: all 0.25s ease;
+    }
+
+    .syllable-pill.sung {
+      background: rgba(255, 209, 102, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: scale(1.08);
+    }
+
+    .bubble-arena {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .pop-bubble {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(255, 117, 181, 0.55);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.3s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .pop-bubble img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .pop-bubble:hover {
+      transform: scale(1.07);
+    }
+
+    .pop-bubble.popped {
+      border-color: var(--cyber-cyan);
+    }
+
+    .pop-bubble.popped img {
+      filter: brightness(0.32) blur(1px);
+    }
+
+    .bubble-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .pop-bubble.popped .bubble-overlay {
+      opacity: 1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 225px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front {
+      border: 1.5px solid rgba(0, 240, 255, 0.35);
+      background: #0d0c18;
+    }
+
+    .flip-front img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+      transition: transform 0.4s ease;
+    }
+
+    .flip-front:hover img {
+      transform: scale(1.06);
+    }
+
+    .front-caption {
+      position: relative;
+      z-index: 2;
+      background: rgba(8, 8, 16, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .front-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--cyber-cyan);
+      font-weight: 800;
+    }
+
+    .tap-hint {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, rgba(32, 20, 48, 0.96), rgba(15, 14, 30, 0.98));
+      border: 1.5px solid var(--rose);
+      transform: rotateY(180deg);
+      padding: 20px 18px;
+    }
+
+    .flip-back h3 {
+      color: var(--rose);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .flip-back p {
+      color: #f1f5f9;
+      font-size: 0.89rem;
+      line-height: 1.58;
+    }
+
+    .goal-card {
+      background: linear-gradient(145deg, rgba(22, 20, 44, 0.92), rgba(12, 16, 32, 0.95));
+      border: 1.5px solid rgba(255, 209, 102, 0.42);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 35px rgba(255, 209, 102, 0.1);
+    }
+
+    .gpa-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #06050c;
+      background: linear-gradient(90deg, var(--gold), var(--cyber-cyan));
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .promise-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .promise-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: left;
+    }
+
+    .promise-item h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--cyber-cyan);
+      margin-bottom: 6px;
+    }
+
+    .promise-item p {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .trust-banner {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 117, 181, 0.12);
+      border: 1px solid rgba(255, 117, 181, 0.4);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fbcfe8;
+    }
+
+    .hold-zone {
+      margin: 14px auto;
+      max-width: 370px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyber-cyan), var(--rose), var(--gold));
+      transition: width 0.08s linear;
+    }
+
+    .hold-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cyber-cyan);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyber-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hold-btn:active {
+      background: var(--cyber-cyan);
+      color: #06050c;
+    }
+
+    .fortune-box {
+      margin-top: 16px;
+      background: rgba(255, 209, 102, 0.08);
+      border: 1px dashed rgba(255, 209, 102, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .cake-celebration-banner {
+      font-size: clamp(1.45rem, 4.8vw, 2.05rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--cyber-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .cake-celebration-banner.party-pop {
+      animation: bannerPop 0.65s ease infinite alternate;
+    }
+
+    @keyframes bannerPop {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .cake-stage {
+      display: inline-block;
+      cursor: pointer;
+      padding: 20px 36px;
+      border-radius: 26px;
+      background: radial-gradient(circle at center, rgba(255, 117, 181, 0.14), rgba(255, 255, 255, 0.02));
+      border: 1.5px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 0 35px rgba(255, 117, 181, 0.18);
+      margin-bottom: 10px;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .cake-stage:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 45px rgba(255, 209, 102, 0.32);
+    }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: -4px;
+    }
+
+    .candle {
+      width: 12px;
+      height: 36px;
+      background: repeating-linear-gradient(45deg, var(--rose), var(--rose) 5px, #fff 5px, #fff 10px);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .flame {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 19px;
+      background: radial-gradient(circle at 50% 70%, #fffbeb, #fbbf24 55%, #f97316 95%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 18px #fbbf24, 0 0 32px #f97316;
+      animation: flameDance 0.35s infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+    }
+
+    @keyframes flameDance {
+      from { transform: translateX(-50%) scale(0.94) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.06) rotate(2deg); }
+    }
+
+    .cake-layer-1 {
+      width: 215px;
+      height: 44px;
+      background: linear-gradient(180deg, #fbcfe8, #f472b6);
+      border-radius: 16px 16px 6px 6px;
+      margin: 0 auto;
+    }
+
+    .cake-layer-2 {
+      width: 255px;
+      height: 58px;
+      background: linear-gradient(180deg, #c084fc, #9333ea);
+      border-radius: 10px 10px 18px 18px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .cake-base {
+      width: 290px;
+      height: 11px;
+      background: linear-gradient(90deg, var(--gold), #94a3b8, var(--gold));
+      border-radius: 999px;
+      margin: 4px auto 0;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 135px;
+      margin: 14px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
+      background: linear-gradient(135deg, rgba(255, 117, 181, 0.16), rgba(0, 240, 255, 0.16));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .scratch-secret {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.52;
+      z-index: 1;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .fomo-box {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(30, 27, 75, 0.88));
+      border: 1.5px solid rgba(0, 240, 255, 0.42);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-top: 14px;
+    }
+
+    .fomo-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 6px 0;
+    }
+
+    .fomo-title span {
+      color: var(--gold);
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .signature span {
+      color: var(--cyber-cyan);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <audio id="cuteKittenAudio" preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/93/93-preview.mp3" type="audio/mpeg" />
+    <source src="https://assets.mixkit.co/active_storage/sfx/95/95-preview.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="top-hud">
+    <span class="brand-tag">GLITCHSPECTER</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">SOUND: ON</button>
+  </div>
+
+  <main class="stage-shell">
+
+    <section class="page cyber-card active" id="page1">
+      <div class="cyber-status">SYSTEM BREACH // FRIENDLY PAYLOAD</div>
+      <h1 class="glitch-title">A wish from GlitchSpecter is here.</h1>
+      <div class="terminal-box">
+        <div>&gt; target: <span>Hiba</span></div>
+        <div>&gt; clearance: <span>Dear Friend &amp; Kindest Soul</span></div>
+        <div>&gt; protocol: <span>10-Second Celebration Sequence</span></div>
+      </div>
+      <button class="btn-cyber" onclick="beginCountdown()">Execute Wish &rarr;</button>
+    </section>
+
+    <section class="page cyber-card" id="page2">
+      <div class="cyber-status">DECRYPTING CELEBRATION</div>
+      <div class="count-big" id="countDisplay">10</div>
+      <p class="lead-text" style="margin-bottom:0;font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:#94a3b8;">
+        Initializing fireworks &amp; celebration protocol...
+      </p>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="eyebrow">Page 01 / 06 &bull; Celebration</div>
+      <div class="cat-frame" onclick="petCat()">
+        <img 
+          src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?auto=format&fit=crop&w=600&q=85" 
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=85';" 
+          alt="Grey and White Cat" 
+        />
+      </div>
+      <div class="meow-pill" id="meowText" onclick="petCat()">Tap the cat for a soft meow</div>
+      <h1 class="hero-name">Happy Birthday, Hiba!</h1>
+      <p class="lead-text">
+        Wishing the happiest birthday to one of the nicest, warmest, and genuinely best people I have ever met. May your year ahead be filled with calm days, real smiles, and endless adorable cats.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-ghost" onclick="playCatChorus()">Play Singing Cat Chorus</button>
+        <button class="btn-ghost" onclick="burstFireworks()">Launch Fireworks</button>
+      </div>
+
+      <div class="nav-footer">
+        <span class="page-indicator">01 of 06</span>
+        <button class="btn-primary" onclick="goToPage(4)">Next Page &rarr;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page4">
+      <div class="eyebrow">Page 02 / 06 &bull; Singing Cat Choir</div>
+      <h2 class="glitch-title" style="font-size:1.65rem;text-shadow:none;">Tap Each Cat to Sing &ldquo;Happy Birthday&rdquo;</h2>
+      <p class="lead-text" style="margin-bottom:6px;">
+        Every cat sings one soft musical meow note. Tap them in order or play the whole chorus!
+      </p>
+
+      <div class="lyric-strip" id="choirStrip">
+        <span class="syllable-pill" id="syl0">Hap- (Meow)</span>
+        <span class="syllable-pill" id="syl1">-py (Meow)</span>
+        <span class="syllable-pill" id="syl2">Birth- (Meow)</span>
+        <span class="syllable-pill" id="syl3">-day (Meow)</span>
+        <span class="syllable-pill" id="syl4">Hiba! (Meow)</span>
+      </div>
+
+      <div class="bubble-arena">
+        <div class="pop-bubble" onclick="popBubble(this, 0)">
+          <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=300&q=80" alt="Cat 1" />
+          <div class="bubble-overlay">Soft Heart</div>
+        </div>
+        <div class="pop-bubble" onclick="popBubble(this, 1)">
+          <img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=300&q=80" alt="Cat 2" />
+          <div class="bubble-overlay">Deep Soul</div>
+        </div>
+        <div class="pop-bubble" onclick="popBubble(this, 2)">
+          <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=300&q=80" alt="Cat 3" />
+          <div class="bubble-overlay">Always Helpful</div>
+        </div>
+        <div class="pop-bubble" onclick="popBubble(this, 3)">
+          <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=300&q=80" alt="Cat 4" />
+          <div class="bubble-overlay">Pure Kindness</div>
+        </div>
+        <div class="pop-bubble" onclick="popBubble(this, 4)">
+          <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=300&q=80" alt="Cat 5" />
+          <div class="bubble-overlay">Rare Friend</div>
+        </div>
+      </div>
+
+      <p class="lead-text" id="bubbleFeedback" style="min-height:44px;margin-bottom:10px;color:var(--gold);font-weight:600;">
+        Tap each cat in order to hear them sing Happy Birthday!
+      </p>
+      <button class="btn-ghost" onclick="playCatChorus()">Hear Full Cat Chorus</button>
+
+      <div class="nav-footer">
+        <button class="btn-ghost" onclick="goToPage(3)">&larr; Back</button>
+        <span class="page-indicator">02 of 06</span>
+        <button class="btn-primary" onclick="goToPage(5)">Next Page &rarr;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page5">
+      <div class="eyebrow">Page 03 / 06 &bull; Honest Notes</div>
+      <h2 class="glitch-title" style="font-size:1.65rem;text-shadow:none;">Flip Each Card to Read</h2>
+      <p class="lead-text" style="margin-bottom:16px;">
+        Four genuine notes written straight from the heart. Tap any card to flip it.
+      </p>
+
+      <div class="cards-grid">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=500&q=80" alt="Soft Heart Cat" />
+              <div class="front-caption">
+                <div class="front-title">01 &bull; KIND &amp; SOFT-HEARTED</div>
+                <div class="tap-hint">Tap to flip</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <h3>A Truly Soft Heart</h3>
+              <p>You carry a rare kind of gentleness and warmth. Being so genuinely kind and caring in today's world makes you truly one of a kind.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=500&q=80" alt="Deep Soul Cat" />
+              <div class="front-caption">
+                <div class="front-title">02 &bull; DEEP &amp; THOUGHTFUL</div>
+                <div class="tap-hint">Tap to flip</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <h3>Depth That Inspires</h3>
+              <p>You are not someone who stays on the surface. You think deeply, understand people effortlessly, and bring real meaning to every conversation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=500&q=80" alt="Helpful Cat" />
+              <div class="front-caption">
+                <div class="front-title">03 &bull; ALWAYS HELPFUL</div>
+                <div class="tap-hint">Tap to flip</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <h3>Always Ready to Help</h3>
+              <p>Whether it is lending a hand or simply showing up when someone needs support, your helpful nature never goes unnoticed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=500&q=80" alt="Dear Friend Cat" />
+              <div class="front-caption">
+                <div class="front-title">04 &bull; NEW YET SO DEAR</div>
+                <div class="tap-hint">Tap to flip</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <h3>Simply Amazing</h3>
+              <p>Our friendship only began recently, yet you have already earned a place among the most valued and dear people in my circle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-ghost" onclick="goToPage(4)">&larr; Back</button>
+        <span class="page-indicator">03 of 06</span>
+        <button class="btn-primary" onclick="goToPage(6)">Next Page &rarr;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page6">
+      <div class="eyebrow">Page 04 / 06 &bull; Academic &amp; Life Wishes</div>
+      <h2 class="glitch-title" style="font-size:1.65rem;text-shadow:none;">You Will Make Everyone Proud</h2>
+      <p class="lead-text" style="margin-bottom:14px;">
+        A special wish for your goals, your hard work, and everything ahead of you this semester and beyond.
+      </p>
+
+      <div class="goal-card">
+        <div class="gpa-badge">TARGET: 4.00 GPA</div>
+        <p style="font-size:1.02rem;color:#f8fafc;line-height:1.65;">
+          This time, you are going all the way for that <strong>4.0 GPA</strong>. With your dedication, sharp mind, and consistency, nothing can stop you from achieving it.
+        </p>
+
+        <div class="promise-pills">
+          <div class="promise-item">
+            <h4>Making Your Family Proud</h4>
+            <p>You will achieve big milestones and make your entire family proud of the person and scholar you are becoming.</p>
+          </div>
+          <div class="promise-item">
+            <h4>Unstoppable Potential</h4>
+            <p>Every late night of study and every effort you put in will turn into results that speak for themselves.</p>
+          </div>
+        </div>
+
+        <div class="trust-banner">
+          I trust you, Hiba. You can do this, and you will.
+        </div>
+      </div>
+
+      <button class="btn-ghost" onclick="burstFireworks()">Celebrate Your Future Wins</button>
+
+      <div class="nav-footer">
+        <button class="btn-ghost" onclick="goToPage(5)">&larr; Back</button>
+        <span class="page-indicator">04 of 06</span>
+        <button class="btn-primary" onclick="goToPage(7)">Next Page &rarr;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page7">
+      <div class="eyebrow">Page 05 / 06 &bull; Birthday Energy</div>
+      <h2 class="glitch-title" style="font-size:1.65rem;text-shadow:none;">Charge Your Year Ahead</h2>
+      <p class="lead-text" style="margin-bottom:10px;">
+        Press and hold the button until your birthday luck reaches 100%!
+      </p>
+
+      <div class="hold-zone">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold);" id="meterLabel">Luck Meter: 0%</div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <button class="hold-btn" id="holdBtn"
+          onmousedown="startHold()" onmouseup="stopHold()" onmouseleave="stopHold()"
+          ontouchstart="startHold(event)" ontouchend="stopHold()">
+          HOLD TO CHARGE LUCK
+        </button>
+      </div>
+
+      <div class="fortune-box">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--cyber-cyan);margin-bottom:6px;">
+          YEAR AHEAD PREDICTION
+        </div>
+        <p id="fortuneText" style="font-size:0.95rem;color:#fff;margin-bottom:10px;">
+          Tap below to draw a birthday wish for your upcoming year!
+        </p>
+        <button class="btn-ghost" onclick="drawFortune()">Reveal Prediction</button>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-ghost" onclick="goToPage(6)">&larr; Back</button>
+        <span class="page-indicator">05 of 06</span>
+        <button class="btn-primary" onclick="goToPage(8)">Final Page &rarr;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page8">
+      <div class="eyebrow">Page 06 / 06 &bull; Grand Finale</div>
+      <div class="cake-celebration-banner" id="cakeBanner">Happy Birthday Hiba!</div>
+      <p class="lead-text" style="margin-bottom:12px;">
+        Tap the cake to blow out the candles and celebrate, then scratch the golden card below!
+      </p>
+
+      <div class="cake-stage" onclick="blowCandles()">
+        <div class="candles">
+          <div class="candle"><div class="flame" id="c1"></div></div>
+          <div class="candle"><div class="flame" id="c2"></div></div>
+          <div class="candle"><div class="flame" id="c3"></div></div>
+        </div>
+        <div class="cake-layer-1"></div>
+        <div class="cake-layer-2">HAPPY BIRTHDAY HIBA</div>
+        <div class="cake-base"></div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--gold);margin-bottom:10px;" id="cakeNote">
+        Tap the cake to blow out the candles!
+      </div>
+      <div style="margin-bottom:12px;">
+        <button class="btn-ghost" onclick="triggerCakeCelebration()">Celebrate Again</button>
+      </div>
+
+      <div class="scratch-box">
+        <div class="scratch-secret">
+          "Never lose that soft heart, deep mind, and helpful spirit, Hiba. You truly deserve the happiest life ahead."
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <div class="fomo-box">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:1.5px;text-transform:uppercase;">
+          Special Origin Credit
+        </div>
+        <div class="fomo-title">
+          The biggest fam thanks goes to <span>FOMO: The Documentary</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.55;">
+          Because without that documentary bringing everyone together, this awesome friendship wouldn't have started in the first place!
+        </p>
+      </div>
+
+      <div class="signature">
+        Compiled by <span>GlitchSpecter</span>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-ghost" onclick="goToPage(7)">&larr; Back</button>
+        <span class="page-indicator">06 of 06</span>
+        <button class="btn-primary" onclick="goToPage(3)">Replay</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    var audioCtx = null;
+    var soundEnabled = true;
+    var bgLoopTimer = null;
+    var bgNoteIdx = 0;
+    var kittenBuffer = null;
+
+    var birthdayMelody = [
+      { f: 392.00, d: 340 },
+      { f: 392.00, d: 240 },
+      { f: 440.00, d: 520 },
+      { f: 392.00, d: 520 },
+      { f: 523.25, d: 520 },
+      { f: 493.88, d: 900 },
+
+      { f: 392.00, d: 340 },
+      { f: 392.00, d: 240 },
+      { f: 440.00, d: 520 },
+      { f: 392.00, d: 520 },
+      { f: 587.33, d: 520 },
+      { f: 523.25, d: 900 },
+
+      { f: 392.00, d: 340 },
+      { f: 392.00, d: 240 },
+      { f: 783.99, d: 520 },
+      { f: 659.25, d: 520 },
+      { f: 523.25, d: 520 },
+      { f: 493.88, d: 520 },
+      { f: 440.00, d: 900 },
+
+      { f: 698.46, d: 340 },
+      { f: 698.46, d: 240 },
+      { f: 659.25, d: 520 },
+      { f: 523.25, d: 520 },
+      { f: 587.33, d: 520 },
+      { f: 523.25, d: 1100 }
+    ];
+
+    var meowPitchRates = [
+      0.88,
+      0.88,
+      0.99,
+      0.88,
+      1.18,
+      1.11
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        loadKittenBuffer();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function loadKittenBuffer() {
+      fetch("https://assets.mixkit.co/active_storage/sfx/93/93-preview.mp3")
+        .then(function(res) { return res.arrayBuffer(); })
+        .then(function(arr) { return audioCtx.decodeAudioData(arr); })
+        .then(function(decoded) { kittenBuffer = decoded; })
+        .catch(function() { kittenBuffer = null; });
+    }
+
+    function playSoftMusicBoxNote(freq, durationMs) {
+      if (!soundEnabled) return;
+      initAudio();
+      var now = audioCtx.currentTime;
+      var dur = durationMs / 1000;
+
+      var osc = audioCtx.createOscillator();
+      var overtone = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = "triangle";
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      var overGain = audioCtx.createGain();
+      overGain.gain.setValueAtTime(0.01, now);
+      overGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.6);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.35);
+
+      osc.connect(gain);
+      overtone.connect(overGain);
+      overGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + dur + 0.38);
+      overtone.stop(now + dur + 0.38);
+    }
+
+    function startBgMusic() {
+      if (bgLoopTimer) return;
+      function stepMelody() {
+        var note = birthdayMelody[bgNoteIdx];
+        playSoftMusicBoxNote(note.f, note.d);
+        bgNoteIdx = (bgNoteIdx + 1) % birthdayMelody.length;
+        bgLoopTimer = setTimeout(stepMelody, note.d + 95);
+      }
+      stepMelody();
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("audioBtn").innerText = soundEnabled ? "SOUND: ON" : "SOUND: OFF";
+      if (soundEnabled) {
+        initAudio();
+      }
+    }
+
+    function playTick(val) {
+      if (!soundEnabled) return;
+      initAudio();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(val <= 3 ? 740 : 520, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.14);
+    }
+
+    function playPitchedMeow(noteStep) {
+      if (!soundEnabled) return;
+      initAudio();
+      var rate = meowPitchRates[noteStep % meowPitchRates.length];
+
+      if (kittenBuffer) {
+        var now = audioCtx.currentTime;
+        var src = audioCtx.createBufferSource();
+        var filter = audioCtx.createBiquadFilter();
+        var gain = audioCtx.createGain();
+
+        src.buffer = kittenBuffer;
+        src.playbackRate.setValueAtTime(rate, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(3400, now);
+
+        var dur = Math.min(kittenBuffer.duration / rate, 0.95);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.62, now + 0.08);
+        gain.gain.setValueAtTime(0.58, now + Math.max(0.12, dur - 0.16));
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(now, 0, dur);
+      } else {
+        var catEl = document.getElementById("cuteKittenAudio");
+        if (catEl) {
+          catEl.volume = 0.55;
+          catEl.playbackRate = rate;
+          catEl.pause();
+          catEl.currentTime = 0;
+          catEl.play().catch(function() {
+            playSoftChime();
+          });
+        }
+      }
+    }
+
+    function playCatChorus() {
+      if (!soundEnabled) return;
+      initAudio();
+      var timings = [0, 420, 820, 1340, 1860, 2400];
+      timings.forEach(function(delay, idx) {
+        setTimeout(function() {
+          playPitchedMeow(idx);
+          var pill = document.getElementById("syl" + Math.min(idx, 4));
+          if (pill) pill.classList.add("sung");
+        }, delay);
+      });
+    }
+
+    function playSoftChime() {
+      if (!soundEnabled) return;
+      initAudio();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.19);
+    }
+
+    function goToPage(num) {
+      var pages = document.querySelectorAll(".page");
+      pages.forEach(function(p) {
+        p.classList.remove("active");
+      });
+      document.getElementById("page" + num).classList.add("active");
+
+      if (num >= 3) {
+        document.body.classList.add("celebration-mode");
+        startBgMusic();
+      } else {
+        document.body.classList.remove("celebration-mode");
+      }
+
+      var progressMap = { 1: 10, 2: 20, 3: 32, 4: 46, 5: 60, 6: 74, 7: 88, 8: 100 };
+      document.getElementById("progressFill").style.width = (progressMap[num] || 15) + "%";
+
+      if (num === 8) {
+        setTimeout(setupScratchCard, 120);
+        burstFireworks();
+      }
+    }
+
+    function beginCountdown() {
+      initAudio();
+      goToPage(2);
+      var count = 10;
+      var el = document.getElementById("countDisplay");
+      el.innerText = count;
+      playTick(count);
+
+      var timer = setInterval(function() {
+        count--;
+        if (count > 0) {
+          el.innerText = count;
+          playTick(count);
+        } else {
+          clearInterval(timer);
+          goToPage(3);
+          playPitchedMeow(4);
+          burstFireworks();
+        }
+      }, 850);
+    }
+
+    var meowLines = [
+      "Mew~ Happy Birthday Hiba!",
+      "Mew~ Official Cat Council favorite human!",
+      "Purr~ May your year be full of cute kittens!",
+      "Mew~ Wishing you endless smiles today!"
+    ];
+    var meowIdx = 0;
+
+    function petCat() {
+      playPitchedMeow(meowIdx);
+      document.getElementById("meowText").innerText = meowLines[meowIdx];
+      meowIdx = (meowIdx + 1) % meowLines.length;
+    }
+
+    var keywords = [
+      { word: "Soft Heart", syllable: "Hap- (Meow)", desc: "You genuinely care about people in a way that is rare to find." },
+      { word: "Deep Soul", syllable: "-py (Meow)", desc: "Thoughtful, observant, and someone who truly understands life." },
+      { word: "Always Helpful", syllable: "Birth- (Meow)", desc: "Never hesitating to step up and help whenever someone needs it." },
+      { word: "Pure Kindness", syllable: "-day (Meow)", desc: "Easily one of the nicest, warmest people I have ever met." },
+      { word: "Rare Friend", syllable: "Hiba! (Meow)", desc: "A new friendship that already feels deeply valued and dear." }
+    ];
+
+    function popBubble(el, idx) {
+      el.classList.add("popped");
+      playPitchedMeow(idx);
+      var sylEl = document.getElementById("syl" + idx);
+      if (sylEl) sylEl.classList.add("sung");
+      document.getElementById("bubbleFeedback").innerText = keywords[idx].syllable + " " + keywords[idx].word + ": " + keywords[idx].desc;
+    }
+
+    function flipCard(cardEl) {
+      playSoftChime();
+      cardEl.classList.toggle("flipped");
+    }
+
+    var vibePercent = 0;
+    var holdTimer = null;
+    var vibeCompleted = false;
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      if (vibeCompleted) return;
+      initAudio();
+      holdTimer = setInterval(function() {
+        if (vibePercent < 100) {
+          vibePercent += 4;
+          if (vibePercent > 100) vibePercent = 100;
+          document.getElementById("meterFill").style.width = vibePercent + "%";
+          document.getElementById("meterLabel").innerText = "Luck Meter: " + vibePercent + "%";
+        } else {
+          clearInterval(holdTimer);
+          vibeCompleted = true;
+          document.getElementById("holdBtn").innerText = "100% LUCK UNLOCKED";
+          document.getElementById("meterLabel").innerText = "100% Charged: Unstoppable Year Ahead!";
+          burstFireworks();
+          playSoftChime();
+        }
+      }, 55);
+    }
+
+    function stopHold() {
+      clearInterval(holdTimer);
+    }
+
+    var fortunes = [
+      "A 4.0 GPA, proud smiles from your family, and big wins are heading your way this year.",
+      "A peaceful, stress-free year filled with great memories and cute cats awaits you.",
+      "Every goal you quietly work toward this year will pay off hugely.",
+      "Good vibes, loyal friends, and endless reasons to smile are locked in for you."
+    ];
+    var fortuneIdx = 0;
+
+    function drawFortune() {
+      playSoftChime();
+      document.getElementById("fortuneText").innerText = fortunes[fortuneIdx];
+      fortuneIdx = (fortuneIdx + 1) % fortunes.length;
+    }
+
+    var candlesOut = false;
+    function blowCandles() {
+      candlesOut = !candlesOut;
+      ["c1", "c2", "c3"].forEach(function(id) {
+        document.getElementById(id).classList.toggle("out", candlesOut);
+      });
+      if (candlesOut) {
+        document.getElementById("cakeNote").innerText = "Wish made! Happy Birthday Hiba!";
+        triggerCakeCelebration();
+      } else {
+        document.getElementById("cakeNote").innerText = "Candles lit again. Tap to blow out!";
+        document.getElementById("cakeBanner").classList.remove("party-pop");
+      }
+    }
+
+    function triggerCakeCelebration() {
+      playSoftChime();
+      document.getElementById("cakeBanner").classList.add("party-pop");
+      for (var i = 0; i < 10; i++) {
+        setTimeout(function() {
+          var rx = fxCanvas.width * (0.15 + Math.random() * 0.7);
+          var ry = fxCanvas.height * (0.12 + Math.random() * 0.45);
+          spawnFirework(rx, ry);
+        }, i * 240);
+      }
+    }
+
+    function setupScratchCard() {
+      var canvas = document.getElementById("scratchCanvas");
+      var box = canvas.parentElement;
+      canvas.width = box.offsetWidth;
+      canvas.height = box.offsetHeight;
+      var ctx = canvas.getContext("2d");
+
+      var grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#ff75b5");
+      grad.addColorStop(1, "#00f0ff");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#050509";
+      ctx.font = "bold 14px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("SCRATCH TO REVEAL FINAL WISH", canvas.width / 2, canvas.height / 2 + 5);
+
+      var scratching = false;
+
+      function scratchAt(x, y) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.onmousedown = function() { scratching = true; };
+      canvas.onmouseup = function() { scratching = false; };
+      canvas.onmousemove = function(e) {
+        if (!scratching) return;
+        var rect = canvas.getBoundingClientRect();
+        scratchAt(e.clientX - rect.left, e.clientY - rect.top);
+      };
+
+      canvas.ontouchstart = function(e) {
+        e.preventDefault();
+        scratching = true;
+      };
+      canvas.ontouchend = function() { scratching = false; };
+      canvas.ontouchmove = function(e) {
+        e.preventDefault();
+        if (!scratching) return;
+        var rect = canvas.getBoundingClientRect();
+        var touch = e.touches[0];
+        scratchAt(touch.clientX - rect.left, touch.clientY - rect.top);
+      };
+    }
+
+    var fxCanvas = document.getElementById("fxCanvas");
+    var fxCtx = fxCanvas.getContext("2d");
+    var sparks = [];
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
+
+    function spawnFirework(x, y) {
+      var palette = ["#ff75b5", "#00f0ff", "#ffd166", "#b983ff", "#4ade80"];
+      var col = palette[Math.floor(Math.random() * palette.length)];
+      for (var i = 0; i < 55; i++) {
+        var ang = (Math.PI * 2 * i) / 55;
+        var spd = 2.2 + Math.random() * 4.8;
+        sparks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          alpha: 1,
+          color: col
+        });
+      }
+    }
+
+    function burstFireworks() {
+      for (var i = 0; i < 6; i++) {
+        setTimeout(function() {
+          var rx = fxCanvas.width * (0.2 + Math.random() * 0.6);
+          var ry = fxCanvas.height * (0.15 + Math.random() * 0.4);
+          spawnFirework(rx, ry);
+        }, i * 280);
+      }
+    }
+
+    function loopFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.04;
+        s.alpha -= 0.015;
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = s.alpha;
+        fxCtx.fillStyle = s.color;
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(loopFx);
+    }
+    loopFx();
+  </script>
+</body>
+</html>
